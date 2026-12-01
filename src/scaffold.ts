@@ -10,7 +10,7 @@ export const AGENTS_END = "<!-- mmf:end -->";
 export const AGENTS_BLOCK = `${AGENTS_START}
 ## Mini Modules — rules for AI agents
 
-This repository is governed by [Mini Modules](https://github.com/arte-facts/mini-modules).
+This repository is governed by [Mini Modules](https://github.com/mikemarins/mini-modules).
 Specs are the source of truth; CI enforces the rules below, so breaking them fails the PR.
 
 1. **Find your scope first.** Run \`npx mmf context <module>\` and read the approved requirements before editing.
@@ -24,8 +24,8 @@ Specs are the source of truth; CI enforces the rules below, so breaking them fai
 ${AGENTS_END}
 `;
 
-const CONFIG_TEMPLATE = `# Mini Modules configuration — https://github.com/arte-facts/mini-modules
-# yaml-language-server: $schema=https://raw.githubusercontent.com/arte-facts/mini-modules/main/schemas/mmf.config.schema.json
+const CONFIG_TEMPLATE = `# Mini Modules configuration — https://github.com/mikemarins/mini-modules
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mikemarins/mini-modules/main/schemas/mmf.config.schema.json
 version: 1
 
 # Where module.yaml files live. Modules can sit next to the code or under .mmf/modules/.
@@ -93,7 +93,7 @@ export function newModule(root: string, id: string, paths: string[], dir?: strin
   const pathLines = (paths.length ? paths : [`src/${id}/**`]).map((p) => `  - "${p}"`).join("\n");
   writeFileSync(
     join(root, file),
-    `# yaml-language-server: $schema=https://raw.githubusercontent.com/arte-facts/mini-modules/main/schemas/module.schema.json
+    `# yaml-language-server: $schema=https://raw.githubusercontent.com/mikemarins/mini-modules/main/schemas/module.schema.json
 id: ${id}
 name: ${name}
 description: ""

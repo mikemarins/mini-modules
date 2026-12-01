@@ -14,7 +14,7 @@ Mini Modules: a specification and a TypeScript CLI (`mmf`) that verify AI-assist
 <!-- mmf:start -->
 ## Mini Modules — rules for AI agents
 
-This repository is governed by [Mini Modules](https://github.com/arte-facts/mini-modules).
+This repository is governed by [Mini Modules](https://github.com/mikemarins/mini-modules).
 Specs are the source of truth; CI enforces the rules below, so breaking them fails the PR.
 
 1. **Find your scope first.** Run `npx mmf context <module>` and read the approved requirements before editing.

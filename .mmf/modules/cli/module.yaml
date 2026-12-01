@@ -2,7 +2,7 @@
 id: cli
 name: Command-line interface
 description: The mmf binary — loading, checks, change gates, scaffolding.
-owners: ["@maintainers"]
+owners: ["@mikemarins"]
 paths:
   - "src/**"
   - "test/**"

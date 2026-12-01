@@ -1,6 +1,8 @@
 name: ci
 on:
   pull_request:
+    # labeled/unlabeled: re-run the gate when a maintainer adds an mmf:* exception label
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 

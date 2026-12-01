@@ -1,7 +1,6 @@
-# Replace @maintainers with real GitHub users or teams before publishing.
 # Protected governance files require a maintainer's review (MMF-007 §2.2).
-/mmf.yaml                 @maintainers
-/.mmf/                    @maintainers
-/spec/                    @maintainers
-/schemas/                 @maintainers
-/.github/                 @maintainers
+/mmf.yaml                 @mikemarins
+/.mmf/                    @mikemarins
+/spec/                    @mikemarins
+/schemas/                 @mikemarins
+/.github/                 @mikemarins
