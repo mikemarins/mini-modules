@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../../schemas/module.schema.json
+id: users
+name: Users
+description: User accounts and lookup by email.
+owners: ["@platform-team"]
+paths:
+  - "src/users/**"
+  - "tests/users/**"

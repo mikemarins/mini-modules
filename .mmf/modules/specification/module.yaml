@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/module.schema.json
+id: specification
+name: Specification
+description: The Mini Modules standard — normative documents and JSON Schemas.
+owners: ["@maintainers"]
+paths:
+  - "spec/**"
+contracts:
+  - "schemas/**"

@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mini-modules.dev/schemas/requirement.schema.json",
+  "title": "Requirement frontmatter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "status"],
+  "properties": {
+    "id": { "type": "string", "minLength": 3 },
+    "title": { "type": "string", "minLength": 1 },
+    "module": {
+      "description": "Owning module id. Defaults to the module whose folder contains the file.",
+      "type": "string"
+    },
+    "type": {
+      "enum": ["functional", "security", "audit", "performance", "usability", "compliance", "technical", "other"],
+      "default": "functional"
+    },
+    "status": {
+      "description": "Lifecycle state. Authority comes from Git review, not from this field (ADR-0003).",
+      "enum": ["draft", "proposed", "approved", "superseded", "rejected", "deprecated"]
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "verification": {
+      "description": "How the requirement is verified. Only `test` requires a test link.",
+      "enum": ["test", "manual", "analysis", "inspection"],
+      "default": "test"
+    },
+    "origin": {
+      "description": "Where the requirement came from. `inferred` marks AI or reverse-engineered candidates.",
+      "enum": ["stakeholder", "change-request", "regulation", "observed", "inferred"]
+    },
+    "supersededBy": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "origin": { "const": "inferred" } }, "required": ["origin"] },
+      "then": { "properties": { "status": { "enum": ["draft", "proposed", "rejected"] } } }
+    }
+  ]
+}

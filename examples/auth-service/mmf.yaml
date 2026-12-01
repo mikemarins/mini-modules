@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/mmf.config.schema.json
+version: 1
+
+# Two styles side by side:
+#  - auth:  specs kept apart from code, under .mmf/modules/auth (no code reorganization)
+#  - users: module.yaml co-located with its code in src/users
+modules:
+  - ".mmf/modules/*/module.yaml"
+  - "src/**/module.yaml"
+
+shared:
+  - "README.md"
+  - "package.json"
+  - ".github/**"
+
+trace:
+  idPattern: "REQ-[A-Z0-9]+(?:-[A-Za-z0-9]+)+"
+
+rules:
+  missing-implementation: error
+  missing-test: error
+  unowned-file: error
+  spec-and-code-change: error
+  test-deletion: error

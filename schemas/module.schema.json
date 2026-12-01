@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mini-modules.dev/schemas/module.schema.json",
+  "title": "module.yaml — a Mini Module (governance boundary)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "paths"],
+  "properties": {
+    "id": {
+      "description": "Stable identifier. Lowercase, digits and dashes.",
+      "type": "string", "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "owners": {
+      "description": "People or teams accountable for this module (same syntax as CODEOWNERS).",
+      "type": "array", "items": { "type": "string" }
+    },
+    "paths": {
+      "description": "Repo-relative globs of the files this module governs. Code does not have to move.",
+      "type": "array", "items": { "type": "string" }, "minItems": 1
+    },
+    "requirements": {
+      "description": "Glob, relative to this module.yaml, where requirement files live.",
+      "type": "string", "default": "requirements/**/*.md"
+    },
+    "contracts": {
+      "description": "Repo-relative globs of public contracts (API schemas, interfaces). Treated as protected specs.",
+      "type": "array", "items": { "type": "string" }
+    },
+    "dependsOn": {
+      "description": "Module ids this module is allowed to depend on.",
+      "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mini-modules.dev/schemas/mmf.config.schema.json",
+  "title": "mmf.yaml — Mini Modules project configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "properties": {
+    "version": { "const": 1 },
+    "modules": {
+      "description": "Globs (repo-relative) used to discover module.yaml files.",
+      "type": "array", "items": { "type": "string" }, "minItems": 1
+    },
+    "ignore": {
+      "description": "Globs excluded from every scan.",
+      "type": "array", "items": { "type": "string" }
+    },
+    "shared": {
+      "description": "Repo-relative globs that may change in any PR without belonging to a module (lockfiles, CI config, docs).",
+      "type": "array", "items": { "type": "string" }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "include": {
+          "description": "Files scanned for requirement IDs.",
+          "type": "array", "items": { "type": "string" }
+        },
+        "tests": {
+          "description": "Files that count as tests. Everything else in `include` counts as implementation.",
+          "type": "array", "items": { "type": "string" }
+        },
+        "idPattern": {
+          "description": "Regular expression (no flags) that matches a requirement ID.",
+          "type": "string"
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z-]+$": { "enum": ["error", "warn", "off"] }
+      }
+    }
+  }
+}

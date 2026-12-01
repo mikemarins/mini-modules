@@ -1,0 +1,47 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  # Dogfooding: the repository is checked by the version of mmf it contains.
+  mmf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
+      - name: mmf check (this repo)
+        run: node dist/cli.js check
+      - name: mmf check (example)
+        run: node dist/cli.js check --root examples/auth-service
+      - name: mmf diff
+        if: github.event_name == 'pull_request'
+        run: |
+          FLAGS=""
+          if ${{ contains(github.event.pull_request.labels.*.name, 'mmf:spec-change') }}; then FLAGS="$FLAGS --allow-spec-change"; fi
+          if ${{ contains(github.event.pull_request.labels.*.name, 'mmf:test-deletion') }}; then FLAGS="$FLAGS --allow-test-deletion"; fi
+          node dist/cli.js diff --base "origin/${{ github.base_ref }}" $FLAGS

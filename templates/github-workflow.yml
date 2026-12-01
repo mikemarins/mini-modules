@@ -1,0 +1,30 @@
+# Mini Modules gate. Make "mmf" a required status check in branch protection.
+name: mmf
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  mmf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check specs and traceability
+        run: npx --yes mini-modules@latest check
+      - name: Gate the pull request
+        if: github.event_name == 'pull_request'
+        run: |
+          FLAGS=""
+          # Only maintainers can add labels; an agent cannot grant itself these exceptions.
+          if ${{ contains(github.event.pull_request.labels.*.name, 'mmf:spec-change') }}; then FLAGS="$FLAGS --allow-spec-change"; fi
+          if ${{ contains(github.event.pull_request.labels.*.name, 'mmf:test-deletion') }}; then FLAGS="$FLAGS --allow-test-deletion"; fi
+          npx --yes mini-modules@latest diff --base "origin/${{ github.base_ref }}" $FLAGS

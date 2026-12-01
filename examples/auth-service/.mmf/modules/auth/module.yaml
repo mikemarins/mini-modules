@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../../schemas/module.schema.json
+id: auth
+name: Authentication
+description: Email/password sign-in, sessions, lockout and audit of authentication events.
+owners: ["@security-team"]
+paths:
+  - "src/auth/**"
+  - "tests/auth/**"
+contracts:
+  - "src/auth/auth.contract.ts"
+dependsOn:
+  - users

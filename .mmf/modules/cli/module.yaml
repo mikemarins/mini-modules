@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schemas/module.schema.json
+id: cli
+name: Command-line interface
+description: The mmf binary — loading, checks, change gates, scaffolding.
+owners: ["@maintainers"]
+paths:
+  - "src/**"
+  - "test/**"
+  - "templates/**"
+dependsOn:
+  - specification

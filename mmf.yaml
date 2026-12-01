@@ -1,0 +1,31 @@
+# This repository is governed by Mini Modules itself (MMF-001 P10).
+# yaml-language-server: $schema=./schemas/mmf.config.schema.json
+version: 1
+
+modules:
+  - ".mmf/modules/*/module.yaml"
+
+# The example is a separate project with its own mmf.yaml.
+ignore:
+  - "examples/**"
+
+shared:
+  - "README*"
+  - "LICENSE"
+  - "CHANGELOG.md"
+  - "CONTRIBUTING.md"
+  - "CODE_OF_CONDUCT.md"
+  - "AGENTS.md"
+  - "docs/**"
+  - "examples/**"
+  - ".github/**"
+  - ".gitignore"
+  - "package.json"
+  - "package-lock.json"
+  - "tsconfig.json"
+
+trace:
+  include: ["src/**/*.ts", "test/**/*.mjs"]
+  tests: ["test/**"]
+  # Own prefix, so fixture ids used in tests (REQ-AUTH-…) are not mistaken for ours.
+  idPattern: "REQ-MMF-[A-Z]+-[0-9]{3}"
