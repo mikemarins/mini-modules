@@ -54,3 +54,4 @@ export function printMatrix(rows: TraceRow[]) {
   const covered = approved.filter((r) => r.state === "covered").length;
   console.log(`\nApproved requirements traced to implementation and verification: ${covered}/${approved.length}`);
 }
+// test
