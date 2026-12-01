@@ -2,7 +2,7 @@
 id: specification
 name: Specification
 description: The Mini Modules standard — normative documents and JSON Schemas.
-owners: ["@maintainers"]
+owners: ["@mikemarins"]
 paths:
   - "spec/**"
 contracts:
