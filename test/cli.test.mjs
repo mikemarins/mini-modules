@@ -1,7 +1,7 @@
 // End-to-end tests: copy the example into a temp git repo, mutate it, run the CLI.
 import { strict as assert } from "node:assert";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync, appendFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, appendFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -142,4 +142,18 @@ test("context prints scope and active requirements for agents [REQ-MMF-AGENT-001
   assert.equal(r.status, 0);
   assert.match(r.stdout, /src\/auth\/\*\*/);
   assert.match(r.stdout, new RegExp(ID("AUTH-005")));
+});
+
+test("diff: a contract outside module paths is protected, not unowned [REQ-MMF-DIFF-001]", () => {
+  const { dir, file, git } = fixture();
+  const m = file(".mmf/modules/auth/module.yaml");
+  writeFileSync(m, readFileSync(m, "utf8").replace(`"src/auth/auth.contract.ts"`, `"contracts/auth.d.ts"`));
+  mkdirSync(file("contracts"));
+  writeFileSync(file("contracts/auth.d.ts"), "export type A = 1;\n");
+  git("-c", "user.email=t@t", "-c", "user.name=t", "add", "-A");
+  git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "contract");
+  writeFileSync(file("contracts/auth.d.ts"), "export type A = 2;\n");
+  assert.equal(mmf(dir, "diff", "--base", "HEAD").code, 0, "contract-only change passes");
+  appendFileSync(file("src/auth/password.ts"), "\n// tweak\n");
+  assert.deepEqual(mmf(dir, "diff", "--base", "HEAD").rules, ["spec-and-code-change"]);
 });

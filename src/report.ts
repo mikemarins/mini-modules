@@ -27,7 +27,7 @@ export function printIssues(issues: Issue[]): { errors: number; warnings: number
 
 export function printSummary(errors: number, warnings: number) {
   const status = errors > 0 ? red(bold("FAILED")) : warnings > 0 ? yellow(bold("PASSED with warnings")) : green(bold("PASSED"));
-  console.log(`\n${status}  ${errors} error(s), ${warnings} warning(s)`);
+  console.log(`${errors + warnings > 0 ? "\n" : ""}${status}  ${errors} error(s), ${warnings} warning(s)`);
 }
 
 export function printMatrix(rows: TraceRow[]) {

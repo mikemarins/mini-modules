@@ -112,10 +112,17 @@ export function runDiff(project: Project, opts: DiffOptions): DiffSummary {
       continue;
     }
 
-    if (contract) summary.protected.push({ file: f.path, reason: `contract (${contract.id})` });
-
     if (f.status === "D" && isTest(f.path) && !opts.allowTestDeletion) {
       addIssue(issues, config, "test-deletion", `Test file deleted. Re-run with --allow-test-deletion if a reviewer approved it`, f.path);
+    }
+
+    if (contract) {
+      // Contracts are owned by the module that declares them, even outside its `paths`.
+      summary.protected.push({ file: f.path, reason: `contract (${contract.id})` });
+      if (scope && !scope.has(contract.id)) {
+        addIssue(issues, config, "out-of-scope", `Contract of module "${contract.id}" changed, but this change is scoped to: ${[...scope].join(", ")}`, f.path);
+      }
+      continue;
     }
 
     if (own.byPaths.length === 0) {
@@ -125,7 +132,7 @@ export function runDiff(project: Project, opts: DiffOptions): DiffSummary {
       continue;
     }
 
-    if (!contract) summary.code.push({ file: f.path, modules: own.byPaths.map((m) => m.id) });
+    summary.code.push({ file: f.path, modules: own.byPaths.map((m) => m.id) });
     if (scope && !own.byPaths.some((m) => scope.has(m.id))) {
       addIssue(issues, config, "out-of-scope", `Belongs to ${own.byPaths.map((m) => m.id).join(", ")}, but this change is scoped to: ${[...scope].join(", ")}`, f.path);
     }
